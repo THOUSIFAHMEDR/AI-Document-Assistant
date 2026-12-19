@@ -17,6 +17,7 @@ import streamlit as st
 import os
 
 BACKEND_URL = os.getenv("BACKEND_URL", "http://127.0.0.1:8000")
+PREVIEW_ONLY = os.getenv("DOCUQUERY_PREVIEW_ONLY") == "1"
 
 st.set_page_config(
     page_title="DocuQuery AI | Document Assistant",
@@ -530,6 +531,8 @@ def check_health() -> bool:
 
 
 def fetch_documents() -> List[Dict]:
+    if PREVIEW_ONLY:
+        return []
     try:
         res = requests.get(f"{BACKEND_URL}/documents", timeout=4.0)
         if res.status_code == 200:
@@ -679,15 +682,17 @@ def render_sidebar():
         st.markdown("<div style='margin-top: 4rem;'></div>", unsafe_allow_html=True)
         st.markdown("<hr style='margin: 1rem 0; border: none; border-top: 1px solid #E2E8F0;'>", unsafe_allow_html=True)
 
-        is_online = check_health()
+        is_online = not PREVIEW_ONLY and check_health()
         dot_color = "#10B981" if is_online else "#EF4444"
-        status_label = "Connected" if is_online else "Disconnected"
+        status_label = "Preview only" if PREVIEW_ONLY else (
+            "Backend Connected" if is_online else "Backend Disconnected"
+        )
 
         st.markdown(
             f"""
             <div style="display: flex; align-items: center; gap: 6px; font-size: 0.75rem; color: #64748B;">
                 <span style="width: 7px; height: 7px; border-radius: 50%; background-color: {dot_color}; display: inline-block;"></span>
-                <span>Backend {status_label}</span>
+                <span>{status_label}</span>
             </div>
             """,
             unsafe_allow_html=True
@@ -759,7 +764,8 @@ def render_dashboard():
             "Upload PDF",
             type=["pdf"],
             label_visibility="collapsed",
-            help="Select a PDF document up to 20 MB."
+            help="Select a PDF document up to 20 MB.",
+            disabled=PREVIEW_ONLY,
         )
 
         if uploaded_file is not None:
@@ -1197,6 +1203,8 @@ def render_documents():
 # -----------------------------------------------------------------------------
 def main():
     render_sidebar()
+    if PREVIEW_ONLY:
+        st.info("Dashboard preview only. PDF uploads, indexing, and AI answers are disabled.")
 
     nav = st.session_state.active_nav
 
