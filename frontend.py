@@ -17,6 +17,7 @@ import streamlit as st
 import os
 
 BACKEND_URL = os.getenv("BACKEND_URL", "http://127.0.0.1:8000")
+PREVIEW_ONLY = os.getenv("DOCUQUERY_PREVIEW_ONLY") == "1"
 
 st.set_page_config(
     page_title="DocuQuery AI | Document Assistant",
@@ -36,6 +37,7 @@ st.set_page_config(
 # -----------------------------------------------------------------------------
 CUSTOM_CSS = """
 <style>
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Newsreader:opsz,wght@6..72,400;6..72,500&display=swap');
 /* Base typography */
 html, body, [class*="css"] {
     font-family: -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", Roboto, sans-serif;
@@ -487,6 +489,199 @@ button[kind="secondary"]:hover, div.stButton > button[kind="secondary"]:hover {
 footer {
     display: none !important;
 }
+
+/* Document desk */
+:root {
+    --desk-ink: #192C26;
+    --desk-muted: #475A50;
+    --desk-paper: #F7F6F0;
+    --desk-white: #FFFEF9;
+    --desk-line: #D4DAD0;
+    --desk-green: #245744;
+    --desk-forest: #183F33;
+    --desk-sans: "DM Sans", system-ui, sans-serif;
+    --desk-serif: "Newsreader", Georgia, serif;
+}
+[data-testid="stAppViewContainer"], .stApp {
+    background: var(--desk-paper);
+    color: var(--desk-ink);
+    font-family: var(--desk-sans);
+}
+[data-testid="stMainBlockContainer"] {
+    max-width: 77rem;
+    padding: 3.75rem clamp(1rem, 4vw, 4rem) 3rem;
+}
+[data-testid="stSidebar"] {
+    background: #EEEFE6 !important;
+    border-color: var(--desk-line) !important;
+}
+.desk-brand {
+    display: flex;
+    align-items: center;
+    gap: 0.7rem;
+    margin-bottom: 1.6rem;
+    color: var(--desk-ink);
+    font-family: var(--desk-sans);
+}
+.desk-brand svg { flex: 0 0 38px; }
+.desk-brand strong { display: block; font-size: 19px; line-height: 1.15; letter-spacing: -.045em; }
+.desk-brand span { display: block; color: var(--desk-muted); font-size: 14px; }
+.desk-nav-label, .desk-kicker {
+    color: var(--desk-muted);
+    font: 700 14px/1.3 var(--desk-sans);
+    letter-spacing: .085em;
+    text-transform: uppercase;
+}
+.desk-nav-label { margin: .35rem 0 .15rem; }
+[data-testid="stAppViewContainer"] .stButton button,
+[data-testid="stAppViewContainer"] .stDownloadButton button,
+[data-testid="stFileUploaderDropzone"] button {
+    min-height: 44px;
+    border-radius: 5px !important;
+    font: 600 14px/1.3 var(--desk-sans) !important;
+}
+[data-testid="stAppViewContainer"] .stButton button[kind="primary"] {
+    background: var(--desk-green) !important;
+    border-color: var(--desk-green) !important;
+    color: white !important;
+}
+[data-testid="stAppViewContainer"] .stButton button[kind="secondary"],
+[data-testid="stFileUploaderDropzone"] button {
+    background: var(--desk-white) !important;
+    border-color: var(--desk-line) !important;
+    color: var(--desk-green) !important;
+}
+[data-testid="stSidebar"] .stButton button {
+    min-height: 44px;
+    justify-content: flex-start !important;
+    color: var(--desk-ink) !important;
+    font: 600 14px/1.3 var(--desk-sans) !important;
+}
+[data-testid="stSidebar"] .stButton button[kind="primary"] {
+    background: #D7E5D9 !important;
+    color: #214E3B !important;
+    border-color: #C3D4C6 !important;
+}
+[data-testid="stSidebar"] .stButton button[kind="secondary"]:hover {
+    background: #E1E5D9 !important;
+}
+.stApp :is(button, input, textarea, a):focus-visible {
+    outline: 2px solid #345F4E !important;
+    outline-offset: 3px;
+}
+.desk-status {
+    display: flex;
+    align-items: center;
+    gap: .55rem;
+    margin-top: 2rem;
+    padding-top: 1rem;
+    border-top: 1px solid var(--desk-line);
+    color: var(--desk-muted);
+    font: 500 14px/1.45 var(--desk-sans);
+}
+.desk-status i { width: 8px; height: 8px; background: #946230; border-radius: 50%; }
+.desk-status.is-online i { background: var(--desk-green); }
+.desk-hero {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 31%);
+    align-items: center;
+    gap: 1rem;
+    min-height: 265px;
+    margin: .35rem 0 .7rem;
+    padding: clamp(1.4rem, 4vw, 3rem);
+    background: var(--desk-forest);
+    color: #FAF7E9;
+    border-radius: 9px;
+}
+.desk-hero .desk-kicker { color: #D8E6C5; }
+.desk-hero h1, .desk-page h1 {
+    font: 400 clamp(2.35rem, 5vw, 4.4rem)/.98 var(--desk-serif);
+    letter-spacing: -.04em;
+    padding: 0;
+    margin: 1rem 0 .7rem;
+}
+.desk-hero h1 { color: #FAF7E9; }
+.desk-hero p, .desk-page p, .desk-section p, .desk-empty p {
+    font: 400 15px/1.55 var(--desk-sans);
+    margin: 0;
+}
+.desk-hero p { color: #E4EBDF; max-width: 32rem; }
+.desk-hero svg { width: 100%; max-height: 190px; }
+.desk-page { padding: 1.25rem 0 1.1rem; border-bottom: 1px solid var(--desk-line); }
+.desk-page h1 { color: var(--desk-ink); }
+.desk-page p, .desk-section p, .desk-empty p { color: var(--desk-muted); }
+.st-key-ingest, .st-key-recent, .st-key-library-empty {
+    background: var(--desk-white);
+    border: 1px solid var(--desk-line) !important;
+    border-radius: 8px !important;
+    padding: clamp(1rem, 2.2vw, 1.6rem) !important;
+    min-width: 0;
+}
+.st-key-ingest, .st-key-recent { min-height: 19rem; }
+.desk-section {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: .65rem;
+    padding-bottom: .9rem;
+    border-bottom: 1px solid var(--desk-line);
+}
+.desk-section h2, .desk-empty h2, .desk-empty h3 {
+    font: 500 1.65rem/1.08 var(--desk-serif);
+    letter-spacing: -.025em;
+    color: var(--desk-ink);
+    margin: 0 0 .2rem;
+    padding: 0;
+}
+.desk-count {
+    white-space: nowrap;
+    border: 1px solid var(--desk-line);
+    background: var(--desk-paper);
+    color: var(--desk-muted);
+    padding: .25rem .5rem;
+    border-radius: 4px;
+    font: 600 14px/1.3 var(--desk-sans);
+}
+.desk-empty {
+    display: grid;
+    justify-items: center;
+    align-content: center;
+    min-height: 9.5rem;
+    padding: .65rem .25rem;
+    text-align: center;
+}
+.desk-empty svg { margin-bottom: .65rem; }
+.desk-empty h2, .desk-empty h3 { font-size: 1.4rem; margin-bottom: .3rem; }
+.desk-empty p { max-width: 30ch; }
+.desk-empty.is-uploader {
+    background: #F4F5EE;
+    border: 1px dashed #939F8F;
+    border-radius: 5px;
+}
+[data-testid="stFileUploaderDropzone"] {
+    min-height: 9.5rem;
+    background: #F4F5EE !important;
+    border: 1px dashed #939F8F !important;
+    padding: .9rem !important;
+    flex-wrap: wrap;
+}
+[data-testid="stFileUploaderDropzone"]:hover { background: #EEF2E7 !important; }
+.doc-item-meta { color: var(--desk-muted); flex-wrap: wrap; font-size: 14px; }
+.doc-item-title { color: var(--desk-ink); font-size: 15px; overflow-wrap: anywhere; }
+.doc-item-left { min-width: 0; }
+.doc-item-card { border-color: var(--desk-line); }
+@media (max-width: 730px) {
+    .desk-hero { grid-template-columns: minmax(0, 1fr); min-height: 0; }
+    .desk-hero svg { display: none; }
+    [data-testid="stHorizontalBlock"]:has(.st-key-ingest) { flex-wrap: wrap; }
+    [data-testid="stHorizontalBlock"]:has(.st-key-ingest) > [data-testid="stColumn"] { min-width: 100%; }
+    .st-key-ingest, .st-key-recent { min-height: 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+    [data-testid="stAppViewContainer"] button,
+    [data-testid="stSidebar"] button { transition: none !important; }
+}
 </style>
 """
 
@@ -530,6 +725,8 @@ def check_health() -> bool:
 
 
 def fetch_documents() -> List[Dict]:
+    if PREVIEW_ONLY:
+        return []
     try:
         res = requests.get(f"{BACKEND_URL}/documents", timeout=4.0)
         if res.status_code == 200:
@@ -634,16 +831,15 @@ def render_sidebar():
         # App Title & Minimal Icon
         st.markdown(
             """
-            <div style="display: flex; align-items: center; gap: 8px; margin-bottom: 1.25rem;">
-                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#2563EB" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                    <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
-                    <polyline points="14 2 14 8 20 8"></polyline>
-                    <line x1="16" y1="13" x2="8" y2="13"></line>
-                    <line x1="16" y1="17" x2="8" y2="17"></line>
-                    <polyline points="10 9 9 9 8 9"></polyline>
+            <div class="desk-brand">
+                <svg aria-hidden="true" width="38" height="38" viewBox="0 0 38 38" fill="none">
+                    <rect width="38" height="38" rx="7" fill="#183F33"/>
+                    <path d="M12 26V11h10l5 5v10H12Z M22 11v5h5 M16 19h7 M16 22h7 M9 15v14h14"
+                          stroke="#FAF7E9" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"/>
                 </svg>
-                <span style="font-weight: 600; font-size: 0.95rem; color: #0F172A; letter-spacing: -0.01em;">DocuQuery AI</span>
+                <div><strong>DocuQuery</strong><span>Document workspace</span></div>
             </div>
+            <div class="desk-nav-label">Workspace</div>
             """,
             unsafe_allow_html=True
         )
@@ -652,12 +848,12 @@ def render_sidebar():
         curr = st.session_state.active_nav
 
         dash_type = "primary" if curr == "Dashboard" else "secondary"
-        if st.button("Dashboard", key="nav_dash", type=dash_type, use_container_width=True):
+        if st.button("Dashboard", key="nav_dash", type=dash_type, icon=":material/grid_view:", use_container_width=True):
             st.session_state.active_nav = "Dashboard"
             st.rerun()
 
         docs_type = "primary" if curr == "Documents" else "secondary"
-        if st.button("My Documents", key="nav_docs", type=docs_type, use_container_width=True):
+        if st.button("My Documents", key="nav_docs", type=docs_type, icon=":material/folder_open:", use_container_width=True):
             st.session_state.active_nav = "Documents"
             st.rerun()
 
@@ -675,19 +871,16 @@ def render_sidebar():
                 st.session_state.active_nav = "Workspace"
                 st.rerun()
 
-        # Subtle Connection Indicator at the bottom
-        st.markdown("<div style='margin-top: 4rem;'></div>", unsafe_allow_html=True)
-        st.markdown("<hr style='margin: 1rem 0; border: none; border-top: 1px solid #E2E8F0;'>", unsafe_allow_html=True)
-
-        is_online = check_health()
-        dot_color = "#10B981" if is_online else "#EF4444"
-        status_label = "Connected" if is_online else "Disconnected"
+        is_online = not PREVIEW_ONLY and check_health()
+        status_label = "Read-only preview" if PREVIEW_ONLY else (
+            "Service connected" if is_online else "Service disconnected"
+        )
 
         st.markdown(
             f"""
-            <div style="display: flex; align-items: center; gap: 6px; font-size: 0.75rem; color: #64748B;">
-                <span style="width: 7px; height: 7px; border-radius: 50%; background-color: {dot_color}; display: inline-block;"></span>
-                <span>Backend {status_label}</span>
+            <div class="desk-status {'is-online' if is_online else ''}">
+                <i aria-hidden="true"></i>
+                <span>{status_label}</span>
             </div>
             """,
             unsafe_allow_html=True
@@ -697,70 +890,71 @@ def render_sidebar():
 # -----------------------------------------------------------------------------
 # Screen 1: Dashboard
 # -----------------------------------------------------------------------------
+def desk_empty(title: str, detail: str, *, uploader: bool = False, heading: str = "h3"):
+    st.markdown(
+        f"""
+        <div class="desk-empty {'is-uploader' if uploader else ''}">
+            <svg aria-hidden="true" width="42" height="42" viewBox="0 0 42 42" fill="none">
+                <rect width="42" height="42" rx="8" fill="#E6EDE1"/>
+                <path d="M14 30V12h10l5 5v13H14Z M24 12v5h5 M18 22h7 M18 26h7"
+                      stroke="#245744" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+            <{heading}>{title}</{heading}>
+            <p>{detail}</p>
+        </div>
+        """,
+        unsafe_allow_html=True,
+    )
+
+
 def render_dashboard():
-    # 1. Welcome Section
     st.markdown(
         """
-        <div class="welcome-box">
-            <div class="welcome-badge">Grounded RAG Intelligence</div>
-            <h1 class="welcome-title">Document Intelligence Dashboard</h1>
-            <p class="welcome-subtitle">Upload your PDF documents to index embeddings with FAISS and ask precise questions with verified page citations using Gemini.</p>
-        </div>
+        <section class="desk-hero">
+            <div>
+                <div class="desk-kicker">Workspace / Overview</div>
+                <h1>Document desk</h1>
+                <p>Keep your PDFs together, ask questions about what’s inside, and follow each answer back to the page.</p>
+            </div>
+            <svg aria-hidden="true" width="258" height="202" viewBox="0 0 258 202" fill="none">
+                <path d="M19 167h220M38 185h184M38 23v162M221 23v162M19 40h220" stroke="#567362" stroke-width="1" stroke-dasharray="2 5"/>
+                <path d="M33 40h10m-5-5v10m178-5h10m-5-5v10M33 167h10m-5-5v10m178-5h10m-5-5v10" stroke="#A2AE94"/>
+                <path d="m78 43 89-13 17 116-89 13z" fill="#315746" stroke="#A2AE94"/>
+                <path d="m103 54 86 13-17 112-86-13z" fill="#436651" stroke="#A2AE94"/>
+                <path d="M83 48h71l27 27v85H83z" fill="#F0EBD8" stroke="#E1DDC7"/>
+                <path d="M154 48v27h27" fill="#DCE2C8"/>
+                <path d="M154 48v27h27M102 85h33m-33 9h59m-59 8h59m-59 8h38m-38 22h31" stroke="#496552" stroke-linecap="round"/>
+                <path d="m149 127 12-4 7 9-7 9-12-4z" stroke="#876137"/>
+                <path d="m153 132 3 3 7-7" stroke="#876137" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+        </section>
         """,
         unsafe_allow_html=True
     )
 
-    # 2-Column Balanced Layout: Left = Upload PDF, Right = Recent Documents
-    col_upload, col_recent = st.columns([5, 7], gap="large")
+    col_upload, col_recent = st.columns([1, 1.3], gap="medium")
 
-    # ---------------------------------------------------------
-    # LEFT COLUMN: PDF Upload Section
-    # ---------------------------------------------------------
-    with col_upload:
+    with col_upload, st.container(key="ingest", border=True):
         st.markdown(
             """
-            <div class="dash-card">
-                <div class="dash-card-header">
-                    <div class="dash-card-title">
-                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#2563EB" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
-                            <polyline points="17 8 12 3 7 8"></polyline>
-                            <line x1="12" y1="3" x2="12" y2="15"></line>
-                        </svg>
-                        <span>Upload PDF Document</span>
-                    </div>
-                    <span class="upload-spec-tag">Max 20 MB</span>
-                </div>
-            """,
-            unsafe_allow_html=True
-        )
-
-        # Upload Container with visual drag & drop instruction
-        st.markdown(
-            """
-            <div class="upload-hero">
-                <div class="upload-icon-circle">
-                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#2563EB" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                        <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
-                        <polyline points="14 2 14 8 20 8"></polyline>
-                        <line x1="12" y1="18" x2="12" y2="12"></line>
-                        <polyline points="9 15 12 12 15 15"></polyline>
-                    </svg>
-                </div>
-                <div class="upload-instruction">Drag and drop your PDF here</div>
-                <div class="upload-subtext">Click browse below to select from your device</div>
-                <span class="upload-spec-tag">Supported format: PDF</span>
+            <div class="desk-section">
+                <h2>Add a document</h2>
+                <span class="desk-count">PDF · up to 20 MB</span>
             </div>
             """,
             unsafe_allow_html=True
         )
 
-        uploaded_file = st.file_uploader(
-            "Upload PDF",
-            type=["pdf"],
-            label_visibility="collapsed",
-            help="Select a PDF document up to 20 MB."
-        )
+        uploaded_file = None
+        if PREVIEW_ONLY:
+            desk_empty("Uploads are off", "PDF processing and AI answers aren’t available in this preview.", uploader=True)
+        else:
+            uploaded_file = st.file_uploader(
+                "Upload PDF",
+                type=["pdf"],
+                label_visibility="collapsed",
+                max_upload_size=20,
+            )
 
         if uploaded_file is not None:
             file_bytes = uploaded_file.getvalue()
@@ -787,48 +981,22 @@ def render_dashboard():
                     else:
                         st.error(f"Upload failed: {error}")
 
-        st.markdown("</div>", unsafe_allow_html=True)
-
-    # ---------------------------------------------------------
-    # RIGHT COLUMN: Recent Documents Section
-    # ---------------------------------------------------------
-    with col_recent:
+    with col_recent, st.container(key="recent", border=True):
         docs = fetch_documents()
 
         st.markdown(
             f"""
-            <div class="dash-card">
-                <div class="dash-card-header">
-                    <div class="dash-card-title">
-                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#2563EB" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                            <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path>
-                            <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path>
-                        </svg>
-                        <span>Recent Documents</span>
-                    </div>
-                    <span style="font-size: 0.725rem; color: #64748B; font-weight: 500;">{len(docs)} document{'s' if len(docs) != 1 else ''}</span>
-                </div>
+            <div class="desk-section">
+                <h2>Recent documents</h2>
+                <span class="desk-count">{len(docs)} document{'s' if len(docs) != 1 else ''}</span>
+            </div>
             """,
             unsafe_allow_html=True
         )
 
         if not docs:
-            # Clean Empty State
-            st.markdown(
-                """
-                <div class="empty-state-box">
-                    <div class="empty-state-icon">
-                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                            <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
-                            <polyline points="14 2 14 8 20 8"></polyline>
-                        </svg>
-                    </div>
-                    <div class="empty-state-title">No documents uploaded yet</div>
-                    <div class="empty-state-text">Upload your first PDF document using the panel on the left to start asking grounded questions.</div>
-                </div>
-                """,
-                unsafe_allow_html=True
-            )
+            desk_empty("No documents yet", "This preview doesn’t include any files." if PREVIEW_ONLY
+                       else "Your recently added PDFs will appear here.")
         else:
             for idx, doc in enumerate(docs[:7]):
                 doc_id = doc.get("document_id")
@@ -876,7 +1044,9 @@ def render_dashboard():
                     if st.button("Open Document →", key=f"open_dash_{doc_id}_{idx}", use_container_width=True, type="secondary"):
                         open_document(doc_id=doc_id, title=title)
 
-        st.markdown("</div>", unsafe_allow_html=True)
+        if st.button("Open document library", key="open_library", icon=":material/folder_open:"):
+            st.session_state.active_nav = "Documents"
+            st.rerun()
 
 
 # -----------------------------------------------------------------------------
@@ -1104,11 +1274,11 @@ def render_workspace():
 def render_documents():
     st.markdown(
         """
-        <div class="welcome-box">
-            <div class="welcome-badge">Repository</div>
-            <h1 class="welcome-title">My Documents</h1>
-            <p class="welcome-subtitle">Persistent library of indexed PDF documents ready for retrieval.</p>
-        </div>
+        <section class="desk-page">
+            <div class="desk-kicker">Workspace / Library</div>
+            <h1>My documents</h1>
+            <p>Find and reopen PDFs you’ve added to your workspace.</p>
+        </section>
         """,
         unsafe_allow_html=True
     )
@@ -1116,24 +1286,12 @@ def render_documents():
     docs = fetch_documents()
 
     if not docs:
-        st.markdown(
-            """
-            <div class="empty-state-box">
-                <div class="empty-state-icon">
-                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                        <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
-                        <polyline points="14 2 14 8 20 8"></polyline>
-                    </svg>
-                </div>
-                <div class="empty-state-title">No documents in library yet</div>
-                <div class="empty-state-text">Upload your first PDF document from the Dashboard to build the vector library.</div>
-            </div>
-            """,
-            unsafe_allow_html=True
-        )
-        if st.button("Go to Dashboard", type="primary"):
-            st.session_state.active_nav = "Dashboard"
-            st.rerun()
+        with st.container(key="library-empty", border=True):
+            desk_empty("The library is empty", "No files are included in this read-only preview." if PREVIEW_ONLY
+                       else "Add a PDF from the dashboard to start your library.", heading="h2")
+            if st.button("Back to dashboard", type="primary", icon=":material/arrow_back:"):
+                st.session_state.active_nav = "Dashboard"
+                st.rerun()
         return
 
     # Filter
@@ -1144,6 +1302,8 @@ def render_documents():
         filtered = [d for d in docs if q in d.get("title", "").lower() or q in d.get("document_id", "").lower()]
 
     st.caption(f"{len(filtered)} document{'s' if len(filtered) != 1 else ''} available")
+    if not filtered:
+        desk_empty("No matching documents", "Try another title or clear your search.", heading="h2")
 
     for idx, doc in enumerate(filtered):
         doc_id = doc.get("document_id")

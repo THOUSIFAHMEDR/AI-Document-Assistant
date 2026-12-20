@@ -1,8 +1,8 @@
 [theme]
-primaryColor = "#2563EB"
-backgroundColor = "#F8FAFC"
-secondaryBackgroundColor = "#FFFFFF"
-textColor = "#1E293B"
+primaryColor = "#245744"
+backgroundColor = "#F7F6F0"
+secondaryBackgroundColor = "#EEEFE6"
+textColor = "#192C26"
 font = "sans serif"
 
 [client]
@@ -10,4 +10,3 @@ toolbarMode = "minimal"
 
 [browser]
 gatherUsageStats = false
-
